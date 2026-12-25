@@ -52,9 +52,12 @@ jobs:
           CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
           GPG_KEYNAME: ${{ secrets.GPG_KEYNAME }}
         run: |
+          KN="${{ secrets.GPG_KEYNAME }}"
+          EXTRA=""
+          if [ -n "$KN" ]; then EXTRA="-Dgpg.keyname=$KN"; fi
           if mvn -B -ntp -P release \
             -Dgpg.passphrase="${{ secrets.GPG_PASSPHRASE }}" \
-            -Dgpg.keyname="${GPG_KEYNAME}" \
+            $EXTRA \
             clean deploy; then
             echo "Central deploy succeeded (fresh publish)."
           else
