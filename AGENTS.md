@@ -323,7 +323,7 @@ The property test logs at FINEST level:
 ```shell
 test -z "$(git status --porcelain)" && echo "✅ Success" || echo "🛑 Working tree not clean; commit or stash changes first"
 
-VERSION="YYYY.MM.DD"  # date-based, matching the release/ tag scheme
+VERSION="YYYY.MM.DD"  # date-based, with a short commit hash suffix (YYYY.MM.DD-<shorthash>) for re-releases: tags are immutable, never overwrite a release tag; cut a new tagged version instead
 
 git checkout -b "rel-$VERSION"  && echo "✅ Success" || echo "🛑 Branch already exists; did you bump the version after you completed the last release?"
 
