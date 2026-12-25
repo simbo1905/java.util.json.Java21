@@ -108,17 +108,27 @@
                 <artifactId>maven-javadoc-plugin</artifactId>
                 <configuration>
                     <!-- The compiled-engine sources require the JDK 24+ ClassFile API
-                         and are only on JDK 21 via the sourceFileExcludes list AND an
-                         empty sourcepath: javadoc completes each documented package by
-                         re-scanning -sourcepath, which would otherwise pick up the
-                         excluded files again. The jsonpath-codegen profile (JDK 24+)
-                         overrides both settings and documents the codegen classes
-                         with release 24 instead. -->
-                    <sourcepath>${project.build.directory}/javadoc21-sourcepath-placeholder</sourcepath>
+                         and are only on JDK 21 via the sourceFileExcludes list. The
+                         sourcepath must be the REAL source root: a placeholder
+                         (nonexistent) sourcepath makes javadoc produce an empty jar,
+                         and Maven Central rejects the deployment ("Javadocs must be
+                         provided but not found in entries"). The excluded files are
+                         simply left off the documented file list; javadoc parses them
+                         from the source root when referenced but emits no pages. The
+                         jsonpath-codegen profile (JDK 24+) resets both settings and
+                         documents the codegen classes with release 24 instead. -->
+                    <sourcepath>${project.basedir}/src/main/java</sourcepath>
                     <sourceFileExcludes>
                         <sourceFileExclude>json/java21/jsonpath/JsonPathCodegen.java</sourceFileExclude>
                         <sourceFileExclude>json/java21/jsonpath/JsonPathBytecodeEmitter.java</sourceFileExclude>
                     </sourceFileExcludes>
+                    <!-- On JDK 21 javadoc completes each documented package by
+                         re-scanning the source root, so the excluded codegen files
+                         are still parsed and reference java.lang.classfile (not on
+                         21). Continue past those errors: the jar still documents
+                         the interpreted engine. Never ship an empty jar: Central
+                         rejects deployments without javadoc content. -->
+                    <failOnError>false</failOnError>
                 </configuration>
             </plugin>
         </plugins>
@@ -176,9 +186,13 @@
                         <artifactId>maven-javadoc-plugin</artifactId>
                         <configuration>
                             <!-- JDK 24+: document the compiled-engine classes too; the
-                                 ClassFile API exists at release 24, so no sourcepath
-                                 placeholder or source file excludes are needed here. -->
+                                 ClassFile API exists at release 24, so the source file
+                                 excludes and the JDK 21 placeholder sourcepath are both
+                                 reset: javadoc must scan the real source root or it
+                                 produces no jar and Central rejects the deployment
+                                 ("Javadocs must be provided but not found in entries"). -->
                             <release>24</release>
+                            <sourcepath combine.self="override">${project.basedir}/src/main/java</sourcepath>
                             <sourceFileExcludes combine.self="override"/>
                         </configuration>
                     </plugin>
