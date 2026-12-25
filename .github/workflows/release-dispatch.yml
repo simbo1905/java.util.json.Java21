@@ -1,0 +1,71 @@
+name: Release Dispatcher (cross-repo)
+
+# Deploys a release of another repository (e.g. simbo1905/no-framework-pickler)
+# using THIS repository's release secrets, because GPG keys live in Actions
+# secrets and GitHub secrets cannot be copied between repositories.
+#
+# Run with: gh workflow run release-dispatch.yml -f repo=simbo1905/no-framework-pickler -f ref=<tag>
+
+on:
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: 'Repository to release (owner/name)'
+        required: true
+        default: 'simbo1905/no-framework-pickler'
+      ref:
+        description: 'Tag or commit SHA to release'
+        required: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout target repo at ref
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.repo }}
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+
+      - name: Set up Java, Central creds and GPG
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          server-id: central
+          server-username: CENTRAL_USERNAME
+          server-password: CENTRAL_PASSWORD
+          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+          gpg-passphrase: GPG_PASSPHRASE
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+
+      - name: Build and Deploy to Central (release profile)
+        id: deploy
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+          GPG_KEYNAME: ${{ secrets.GPG_KEYNAME }}
+        run: |
+          if mvn -B -ntp -P release \
+            -Dgpg.passphrase="${{ secrets.GPG_PASSPHRASE }}" \
+            -Dgpg.keyname="${GPG_KEYNAME}" \
+            clean deploy; then
+            echo "Central deploy succeeded (fresh publish)."
+          else
+            V=$(mvn -B -q -DforceStdout help:evaluate -Dexpression=project.version)
+            FQVN=$(mvn -B -q -DforceStdout help:evaluate -Dexpression=project.groupId)
+            ART=$(mvn -B -q -DforceStdout help:evaluate -Dexpression=project.artifactId)
+            if curl -fsSL -o /dev/null \
+                "https://repo1.maven.org/maven2/${FQVN//./\/}/${ART}/${V}/${ART}-${V}.pom"; then
+              echo "Artifacts ${FQVN}:${ART}:${V} are already live on Maven Central; treating duplicate-publish as success." | tee -a "$GITHUB_STEP_SUMMARY"
+            else
+              echo "Central deploy failed and artifacts for ${V} are NOT live on Maven Central." | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+          fi

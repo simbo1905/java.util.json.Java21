@@ -317,15 +317,15 @@ The property test logs at FINEST level:
 - Watch CI checks with `gh pr checks --watch` until all pass
 - Do not merge until all checks are green
 
-## Release Process (Semi-Manual, Deferred Automation)
-- Releases remain semi-manual until upstream activity warrants completing the draft GitHub Action. Run each line below individually.
+## Release Process (Tag-Driven CI Automation)
+- Local Maven Central deploys are NOT supported: the release GPG key (`GPG_PRIVATE_KEY`) lives only in the GitHub Actions repo secrets, never in a local keychain. All deploys run on CI via the `Release on Tag` workflow (`.github/workflows/release-on-tag.yml`), which builds, signs, publishes to Maven Central, creates the GitHub Release, publishes the Docker image to GHCR, and opens the merge-back PR to main.
 
 ```shell
 test -z "$(git status --porcelain)" && echo "✅ Success" || echo "🛑 Working tree not clean; commit or stash changes first"
 
-VERSION="$(awk -F= '/^VERSION=/{print $2; exit}' .env)"; echo "$VERSION"
+VERSION="YYYY.MM.DD"  # date-based, with a short commit hash suffix (YYYY.MM.DD-<shorthash>) for re-releases: tags are immutable, never overwrite a release tag; cut a new tagged version instead
 
-git checkout -b "rel-$VERSION"  && echo "✅ Success" || echo "🛑 Branch already exists did you bump the version after you completed the last release?"
+git checkout -b "rel-$VERSION"  && echo "✅ Success" || echo "🛑 Branch already exists; did you bump the version after you completed the last release?"
 
 mvnd -q versions:set -DnewVersion="$VERSION"  && echo "✅ Success" || echo "🛑 Unable to set the new versions"
 
@@ -336,19 +336,13 @@ git tag -a "release/$VERSION" -m "release $VERSION"  && echo "✅ Success" || ec
 test "$(git cat-file -t "release/$VERSION")" = "tag" && echo "✅ Success" || echo "🛑 Tag not found; did you mistype the version?"
 
 test "$(git rev-parse "release/$VERSION^{commit}")" = "$(git rev-parse HEAD)" && echo "✅ Success" || echo "🛑 Tag does not point to HEAD; did you mistype the version?"
- 
-git push origin "release/$VERSION" && echo "✅ Success" || echo "🛑 Unable to push tag; do you have permission to push to this repo?"
-
-gh release create "release/$VERSION" --generate-notes -t "release $VERSION" && echo "✅ Success" || echo "🛑 Unable to create the GitHub Release; do you have permission to push to this repo?"
-
-set -a; . ./.env; set +a
-
-KEYARG=""; [ -n "$GPG_KEYNAME" ] && KEYARG="-Dgpg.keyname=$GPG_KEYNAME"
-
-mvnd -P release -Dgpg.passphrase="$GPG_PASSPHRASE" $KEYARG clean deploy && echo "✅ Success" || echo "🛑 Unable to deploy to Maven Central; check the output for details"
 
 git push -u origin "rel-$VERSION" && echo "✅ Success" || echo "🛑 Unable to push branch; do you have permission to push to this repo?"
+
+git push origin "release/$VERSION" && echo "✅ Success" || echo "🛑 Unable to push tag; do you have permission to push to this repo?"
 ```
+
+- Pushing the tag triggers the workflow; monitor with `gh run list --workflow release-on-tag.yml` and once it succeeds verify the artifacts are live on Maven Central (https://repo1.maven.org/maven2/io/github/simbo1905/json/).
 
 - If fixes are required after tagging:
   - `git tag -d "release/$VERSION"`
@@ -356,7 +350,6 @@ git push -u origin "rel-$VERSION" && echo "✅ Success" || echo "🛑 Unable to 
   - `git push -f origin "release/$VERSION"`
 
 - Notes:
-  - `.env` stores `VERSION`, `GPG_PASSPHRASE`, and optionally `GPG_KEYNAME`; never commit it.
   - Do not bump main to a SNAPSHOT after release; the tag and GitHub Release drive version selection.
   - The `release` profile scopes signing/publishing; daily jobs avoid invoking GPG.
   - Use `./scripts/setup-release-secrets.zsh` to configure GitHub Actions secrets (`CENTRAL_USERNAME`, `CENTRAL_PASSWORD`, `GPG_PRIVATE_KEY`, `GPG_PASSPHRASE`).
