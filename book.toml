@@ -12,6 +12,8 @@ create-missing = false
 [output.html]
 default-theme = "ayu"
 preferred-dark-theme = "ayu"
+additional-css = ["copy-buttons.css"]
+additional-js = ["copy-buttons.js"]
 git-repository-url = "https://github.com/simbo1905/java.util.json.Java21"
 edit-url-template = "https://github.com/simbo1905/java.util.json.Java21/edit/main/{path}"
 

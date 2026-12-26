@@ -22,9 +22,9 @@
 import jdk.incubator.java.util.json.*;
 
 JsonValue value = Json.parse("{\"name\":\"Alice\",\"age\":30}");
-JsonObject obj = value.asJsonObject();
-String name = obj.asMap().get("name").asString();
-String out = Json.format(value);
+JsonObject obj = (JsonObject) value;
+String name = ((JsonString) obj.asMap().get("name")).asString();
+String out = Json.toDisplayString(value, "  ");
 ```
 
 ## Data-Oriented destructuring

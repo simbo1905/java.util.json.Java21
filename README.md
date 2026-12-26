@@ -3,7 +3,7 @@
 <!-- github-only:start -->
 [![CI](https://github.com/simbo1905/java.util.json.Java21/actions/workflows/ci.yml/badge.svg)](https://github.com/simbo1905/java.util.json.Java21/actions/workflows/ci.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.simbo1905.json/java.util.json)](https://central.sonatype.com/artifact/io.github.simbo1905.json/java.util.json)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://www.apache.org/licenses/LICENSE-2.0.txt)
+[![License](https://img.shields.io/badge/License-GPL_v2_with_Classpath_Exception-blue)](https://openjdk.org/legal/gplv2+ce.html)
 ![Java 21+](https://img.shields.io/badge/Java-21%2B-orange)
 [![AI Skill](https://img.shields.io/badge/AI-Skill-purple)](https://github.com/simbo1905/java.util.json.Java21/blob/main/.agents/skills/java.util.json/SKILL.md)
 <!-- github-only:end -->
@@ -12,7 +12,7 @@ This is a backport of the `java.util.json` API from the OpenJDK jdk‑sandbox �
 
 References:
 - OpenJDK sandbox “json” branch: https://github.com/openjdk/jdk-sandbox/tree/json
-- Design paper: [Towards a JSON API for the JDK.pdf](Towards%20a%20JSON%20API%20for%20the%20JDK.pdf)
+- Design paper: [Towards a JSON API for the JDK.pdf](https://github.com/simbo1905/java.util.json.Java21/blob/main/Towards%20a%20JSON%20API%20for%20the%20JDK.pdf)
 
 This project is not an official release; APIs and behaviour may change as upstream evolves. 
 You can find this code on [Maven Central](https://central.sonatype.com/artifact/io.github.simbo1905.json/java.util.json). 
@@ -153,12 +153,12 @@ The accessor methods on `JsonValue`:
 - `asLong()` - Returns the long value (for JsonNumber, if representable)
 - `asDouble()` - Returns the double value (for JsonNumber, if representable)
 - `asBoolean()` - Returns the boolean value (for JsonBoolean)
-- `asList()` - Returns List<JsonValue> (for JsonArray)
-- `asMap()` - Returns Map<String, JsonValue> (for JsonObject)
+- `asList()` - Returns `List<JsonValue>` (for JsonArray)
+- `asMap()` - Returns `Map<String, JsonValue>` (for JsonObject)
 - `get(String name)` - Access JsonObject member by name
 - `get(int index)` - Access JsonArray element by index
-- `tryGet(String name)` - Returns Optional<JsonValue> for a JsonObject member
-- `tryValue()` - Returns Optional<JsonValue>, empty for JsonNull
+- `tryGet(String name)` - Returns `Optional<JsonValue>` for a JsonObject member
+- `tryValue()` - Returns `Optional<JsonValue>`, empty for JsonNull
 
 ### Realistic Record Mapping
 
@@ -338,9 +338,9 @@ This is a Java 21+ backport of the JDK's incubating JSON API (`jdk.incubator.jso
 ### Upstream alignment
 Upstream promoted the API from the prototype `java.util.json` naming to the `jdk.incubator.json` incubator module (commit `b956ae0`, 2026-02-05); this release aligns fully with that module, including the renamed accessors, `tryGet()`/`tryValue()` navigation, and identity (non-value) `equals`/`hashCode`, at upstream frontier `43325738c` (issue #145).
 
-The original proposal and design rationale can be found in the included PDF: [Towards a JSON API for the JDK.pdf](Towards%20a%20JSON%20API%20for%20the%20JDK.pdf)
+The original proposal and design rationale can be found in the included PDF: [Towards a JSON API for the JDK.pdf](https://github.com/simbo1905/java.util.json.Java21/blob/main/Towards%20a%20JSON%20API%20for%20the%20JDK.pdf)
 
-The JSON compatibitlity tests in this repo suggest 99% conformance with a leading test suite when in "strict" mode. The two conformance expecatations that fail assume that duplicated keys in a JSON document are okay. The upstream code at this time appear to take a strict stance that it should not siliently ignore duplicate keys in a json object. 
+The JSON compatibility tests in this repo suggest 99% conformance with a leading test suite when in "strict" mode. The two conformance expectations that fail assume that duplicated keys in a JSON document are okay. The upstream code at this time appears to take a strict stance that it should not silently ignore duplicate keys in a json object. 
 
 ### CI: Upstream API Tracking
 
@@ -451,7 +451,7 @@ java -jar ./jtd-esm-codegen/target/jtd-esm-codegen.jar schema.jtd.json
 
 The output file is written to the current directory as:
 
-`<metadata.id>-<sha256_prefix_8>.js`
+``<metadata.id>-<sha256_prefix_8>.js``
 
 Where `<sha256_prefix_8>` is the first 8 characters of the SHA-256 hash of the input schema file bytes.
 
@@ -520,7 +520,7 @@ If you use an AI assistant while contributing, ensure it follows the contributor
 
 ## License
 
-Licensed under the GNU General Public License version 2 with Classpath exception. See [LICENSE](LICENSE) for details.
+Licensed under the GNU General Public License version 2 with Classpath exception. See [LICENSE](https://github.com/simbo1905/java.util.json.Java21/blob/main/LICENSE) for details.
 
 ## Installation
 
