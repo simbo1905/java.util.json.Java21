@@ -1,0 +1,30 @@
+pre {
+    position: relative;
+}
+
+.copy-code-button {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--icons, currentColor);
+    border-radius: 0.25rem;
+    background: var(--bg, #fff);
+    color: var(--fg, #222);
+    font: inherit;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.copy-code-button:hover,
+.copy-code-button:focus-visible {
+    border-color: var(--links, currentColor);
+    color: var(--links, currentColor);
+}
+
+@media print {
+    .copy-code-button {
+        display: none;
+    }
+}
