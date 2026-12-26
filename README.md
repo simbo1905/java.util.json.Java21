@@ -17,52 +17,6 @@ References:
 This project is not an official release; APIs and behaviour may change as upstream evolves. 
 You can find this code on [Maven Central](https://central.sonatype.com/artifact/io.github.simbo1905.json/java.util.json). 
 
-## Installation
-
-Released on [Maven Central](https://central.sonatype.com/artifact/io.github.simbo1905.json/java.util.json).
-The [Central page](https://central.sonatype.com/artifact/io.github.simbo1905.json/java.util.json/versions)
-lists the snippet for additional build tools; versions are immutable (calendar versions, re-releases carry a `-<shorthash>` suffix).
-The version below is the newest published release.
-
-<!-- github-only:start -->
-**Maven**
-
-```xml
-<dependency>
-    <groupId>io.github.simbo1905.json</groupId>
-    <artifactId>java.util.json</artifactId>
-    <version>2026.12.26-2a6014e</version>
-</dependency>
-```
-
-**Gradle (Groovy DSL)**
-
-```groovy
-implementation 'io.github.simbo1905.json:java.util.json:2026.12.26-2a6014e'
-```
-
-**Gradle (Kotlin DSL)**
-
-```kotlin
-implementation("io.github.simbo1905.json:java.util.json:2026.12.26-2a6014e")
-```
-
-**sbt**
-
-```scala
-libraryDependencies += "io.github.simbo1905.json" % "java.util.json" % "2026.12.26-2a6014e"
-```
-<!-- github-only:end -->
-
-Swap the artifactId for any module from the table below; all modules share the same version. For example, the ahead-of-time JTD validator runner:
-
-```xml
-<dependency>
-    <groupId>io.github.simbo1905.json</groupId>
-    <artifactId>jtd2jar</artifactId>
-    <version>2026.12.26-2a6014e</version>
-</dependency>
-```
 ## Published Artifacts
 
 Every tagged release publishes all reactor modules to Maven Central under `io.github.simbo1905.json` (version = release date, e.g. `2026.08.30`):
@@ -328,6 +282,52 @@ String formatted = Json.toDisplayString(data, "  ");
 // }
 ```
 
+## Installation
+
+Released on [Maven Central](https://central.sonatype.com/artifact/io.github.simbo1905.json/java.util.json).
+The [Central page](https://central.sonatype.com/artifact/io.github.simbo1905.json/java.util.json/versions)
+lists the snippet for additional build tools; versions are immutable (calendar versions, re-releases carry a `-<shorthash>` suffix).
+The version below is the newest published release.
+
+<!-- github-only:start -->
+**Maven**
+
+```xml
+<dependency>
+    <groupId>io.github.simbo1905.json</groupId>
+    <artifactId>java.util.json</artifactId>
+    <version>2026.12.26-2a6014e</version>
+</dependency>
+```
+
+**Gradle (Groovy DSL)**
+
+```groovy
+implementation 'io.github.simbo1905.json:java.util.json:2026.12.26-2a6014e'
+```
+
+**Gradle (Kotlin DSL)**
+
+```kotlin
+implementation("io.github.simbo1905.json:java.util.json:2026.12.26-2a6014e")
+```
+
+**sbt**
+
+```scala
+libraryDependencies += "io.github.simbo1905.json" % "java.util.json" % "2026.12.26-2a6014e"
+```
+<!-- github-only:end -->
+
+Swap the artifactId for any module from the table below; all modules share the same version. For example, the ahead-of-time JTD validator runner:
+
+```xml
+<dependency>
+    <groupId>io.github.simbo1905.json</groupId>
+    <artifactId>jtd2jar</artifactId>
+    <version>2026.12.26-2a6014e</version>
+</dependency>
+```
 ## JSON Test Suite Compatibility
 
 This backport includes a compatibility report tool that tests against the [JSON Test Suite](https://github.com/nst/JSONTestSuite) to track conformance with JSON standards.

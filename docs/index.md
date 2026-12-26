@@ -34,6 +34,12 @@ group id `io.github.simbo1905.json`; versions are calendar releases (for example
 `2026.12.26-2a6014e`) and are immutable — a re-release adds a `-<shorthash>`
 suffix rather than overwriting.
 
+## Start here
+
+1. Parse with [`Json.parse`](core-json.md).
+2. Need validation? Load config with the [JTD interpreter](jtd-validation.md); put hot paths on [compiled validators](aot-validators.md).
+3. Search documents with [JsonPath](jsonpath.md) or address them with [JSON Pointer](jsonpointer.md).
+
 ## Install — Maven
 
 ```xml
@@ -44,16 +50,10 @@ suffix rather than overwriting.
 </dependency>
 ```
 
-Swap `java.util.json` for any artifact above. On the
+Swap `java.util.json` for any artifact above; all modules share the same
+version. On the
 [Central versions page](https://central.sonatype.com/artifact/io.github.simbo1905.json/java.util.json/versions)
-you can pick the snippet for Gradle (Groovy or Kotlin DSL) or sbt; all
-modules share the same version.
-
-## Start here
-
-1. Parse with [`Json.parse`](core-json.md).
-2. Need validation? Load config with the [JTD interpreter](jtd-validation.md); put hot paths on [compiled validators](aot-validators.md).
-3. Search documents with [JsonPath](jsonpath.md) or address them with [JSON Pointer](jsonpointer.md).
+you can pick the snippet for Gradle (Groovy or Kotlin DSL) or sbt.
 
 The API and behaviour may change as the upstream incubator evolves; this
 project is not an official OpenJDK release.
