@@ -160,6 +160,9 @@
                 <configuration>
                     <release>21</release>
                     <doclint>none</doclint>
+                    <additionalOptions>
+                        <additionalOption>--no-fonts</additionalOption>
+                    </additionalOptions>
                 </configuration>
                 <executions>
                     <execution>
