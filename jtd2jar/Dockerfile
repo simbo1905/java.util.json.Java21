@@ -4,7 +4,12 @@ FROM eclipse-temurin:25-jdk AS build
 WORKDIR /build
 COPY . .
 RUN ["./mvnw", "-pl", "jtd2jar", "-am", "package", "-DskipTests", "-Dsurefire.failIfNoSpecifiedTests=false"]
-RUN ["java", "-cp", "/build/jtd2jar/target/jtd2jar.jar", "json.java21.jtd2jar.build.DockerImageBuilder", "/build/jtd2jar/target/jtd2jar.jar", "/opt/jre"]
+# Build a minimal jlink runtime from the toolchain JDK (replaces the deleted
+# DockerImageBuilder helper class; same jdeps + jlink steps, shell form).
+RUN jdeps --ignore-missing-deps --recursive --multi-release 21 --print-module-deps \
+      /build/jtd2jar/target/jtd2jar.jar | tail -1 > /tmp/modules && \
+    jlink --add-modules "$(cat /tmp/modules)" --strip-debug --compress=2 \
+      --no-header-files --no-man-pages --output /opt/jre
 RUN ["mkdir", "-p", "/empty-work/tmp", "/empty-app"]
 
 FROM gcr.io/distroless/base-debian13:nonroot
