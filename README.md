@@ -529,7 +529,6 @@ The [Central versions page](https://central.sonatype.com/artifact/io.github.simb
 lists the snippet for additional build tools; versions are immutable (calendar versions, re-releases carry a `-<shorthash>` suffix).
 The version below is the newest published release (`2026.12.26-2a6014e`).
 
-<!-- github-only:start -->
 **Maven**
 
 ```xml
@@ -557,7 +556,6 @@ implementation("io.github.simbo1905.json:java.util.json:2026.12.26-2a6014e")
 ```scala
 libraryDependencies += "io.github.simbo1905.json" % "java.util.json" % "2026.12.26-2a6014e"
 ```
-<!-- github-only:end -->
 
 Swap the artifactId for any module listed in the Published Artifacts table; all modules share the same version. For example, the ahead-of-time JTD validator runner:
 
